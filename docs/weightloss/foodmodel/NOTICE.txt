@@ -1,4 +1,4 @@
-The five models below are used under the Apache License, Version 2.0.
+The first five models below are used under the Apache License, Version 2.0.
 See Apache-2.0.txt and the individual model cards.
 
 mobilenetv2-12-int8.onnx
@@ -33,6 +33,18 @@ efficientnet-lite4-11-int8.onnx
 ONNX Model Zoo EfficientNet-Lite4 for ImageNet, unmodified.
 https://huggingface.co/onnxmodelzoo/efficientnet-lite4-11-int8
 SHA256 2b3cbb5077262b20df565dacddecb3724c0976c35029a87e512d13aa4eff04a2
+
+tinyclip-food.onnx
+TinyCLIP-ViT-8M-16-Text-3M-YFCC15M, Microsoft Corporation, MIT license.
+See TinyCLIP-MIT.txt and https://github.com/microsoft/Cream/tree/main/TinyCLIP
+https://huggingface.co/wkcn/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M
+ONNX conversion by onnx-community, MIT license.
+https://huggingface.co/onnx-community/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M-ONNX/tree/9463a9c508a344c837ffefe9d724f3827bf2dc79
+Source onnx/model_quantized.onnx SHA256
+10921310ddef06557ec1598d1260470a0a4db53f70ffe0deb60b946dcad6d27a
+Modified for this app by extracting the quantized image encoder and adding
+a similarity head with precomputed embeddings of the app's catalog labels
+and non-food controls. The output suggests likely matches for review.
 
 ONNX Runtime Web is copyright Microsoft Corporation, MIT license.
 See ONNX-runtime-MIT.txt and https://github.com/microsoft/onnxruntime
