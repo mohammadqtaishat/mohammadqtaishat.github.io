@@ -1,16 +1,45 @@
-The MobileNet V2 Food101 classifier, by AlexKoff88, is used under the
-Apache License, Version 2.0. See Apache-2.0.txt and the model card.
+The five models below are used under the Apache License, Version 2.0.
+See Apache-2.0.txt and the individual model cards.
+
+mobilenetv2-12-int8.onnx
+ONNX Model Zoo MobileNet V2 for ImageNet, unmodified.
+https://huggingface.co/onnxmodelzoo/mobilenetv2-12-int8
+SHA256 cc028fe6cae7bc11a4ff53cfc9b79c920e8be65ce33a904ec3e2a8f66d77f95f
+
+mobilenet_v2_food101.onnx
+MobileNet V2 Food101 classifier by AlexKoff88.
 Modified for this app by exporting the trained PyTorch weights to ONNX.
 https://huggingface.co/AlexKoff88/mobilenet_v2_food101
 https://github.com/AlexKoff88/mobilenetv2_food101
 Source pytorch_model.bin SHA256
 42cd5d9988f0830588b3be5107197c9b622c9b73426377975c07e8b24e346680
 
+aiy-food.onnx
+Google AIY Food V1, MobileNet V1 food classifier.
+Modified for this app by converting 1.tflite to ONNX, quantizing weights,
+and handling normalization and output softmax outside the model.
+The application maps a subset of original labels to catalog servings.
+https://www.kaggle.com/models/google/aiy/tfLite/vision-classifier-food-v1/1
+https://www.gstatic.com/aihub/tfhub/labelmaps/aiy_food_V1_labelmap.csv
+Source 1.tflite SHA256
+03dd6d9129501f97be00775d9e17b5d9ad13be730149352adb8f4ca953b7a650
+
+yolox_nano.onnx
+YOLOX-Nano, copyright 2021-2022 Megvii Inc., unmodified.
+https://github.com/Megvii-BaseDetection/YOLOX/releases/tag/0.1.1rc0
+SHA256 c789161ed43c8269fcd4e67c67eeeb4e80c622da2eb296a20bc6007bd18a0b7d
+
+efficientnet-lite4-11-int8.onnx
+ONNX Model Zoo EfficientNet-Lite4 for ImageNet, unmodified.
+https://huggingface.co/onnxmodelzoo/efficientnet-lite4-11-int8
+SHA256 2b3cbb5077262b20df565dacddecb3724c0976c35029a87e512d13aa4eff04a2
+
 ONNX Runtime Web is copyright Microsoft Corporation, MIT license.
 See ONNX-runtime-MIT.txt and https://github.com/microsoft/onnxruntime
 
-Food nutrient data from USDA FoodData Central's 2021-2023 FNDDS release.
+Food nutrient data from USDA FoodData Central, FNDDS 2021-2023 and SR Legacy.
 https://fdc.nal.usda.gov/download-datasets/
 Servings and substitutions for foods without exact matches are app estimates.
-The classifier only predicts one of 101 dish categories. It does not measure
-portions, ingredients, preparation methods or nutrition from a photo.
+Recognition only proposes food names. It does not measure portion size,
+ingredients, preparation methods or nutrition from a photo. Match rankings
+are heuristic scores rather than calibrated probabilities.
