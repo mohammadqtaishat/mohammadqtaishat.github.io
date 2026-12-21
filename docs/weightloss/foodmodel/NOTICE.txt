@@ -52,6 +52,8 @@ See ONNX-runtime-MIT.txt and https://github.com/microsoft/onnxruntime
 Food nutrient data from USDA FoodData Central, FNDDS 2021-2023 and SR Legacy.
 https://fdc.nal.usda.gov/download-datasets/
 Servings and substitutions for foods without exact matches are app estimates.
-Recognition only proposes food names. It does not measure portion size,
-ingredients, preparation methods or nutrition from a photo. Match rankings
-are heuristic scores rather than calibrated probabilities.
+Food match rankings are heuristic scores. Portion estimates use the visible
+plate area and assumed thickness, item counts, or typical servings.
+
+Food segmentation uses mawiie's DeepLabV3+ MobileNetV2 model, converted
+and quantized to ONNX. See foodseg-MIT.txt for source and license details.

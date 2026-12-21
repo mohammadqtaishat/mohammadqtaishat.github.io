@@ -1,0 +1,35 @@
+foodseg-mobilenet.onnx
+
+Source: mawiie, Food Segmentation Model (DeepLabV3+ with MobileNetV2), MIT.
+https://huggingface.co/mawiie/food-segmentation-mobilenet/tree/93d8c84b121ecce76ed752be538e01d72df15825
+Original best_model.pth SHA256
+6ecc4da2210d8a2128f6a79670d40f25c8f5ffbf11b3358689669c431896600f
+
+Converted for Stride to ONNX. The final interpolation layer was omitted.
+Weights of larger convolution kernels were quantized to signed int8 by
+output channel. The model estimates visible FoodSeg103 ingredient regions.
+The outputs are not measurements of depth, mass or nutritional content.
+FoodSeg103: https://github.com/ada-yl325/FoodSeg103
+Category indices: https://huggingface.co/datasets/EduardoPacheco/FoodSeg103/blob/main/id2label.json
+
+MIT License
+Model weights by mawiie
+segmentation_models_pytorch Copyright (c) 2019, Pavel Iakubovskii
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
